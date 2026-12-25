@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1034">
-<title>Copo de nieve</title>
+<title>Regalitooo para mi preshosha🗣🤍</title>
 <meta name="claude:search" content="Animated winter-night gift page for phones. Thousands of star particles swirl as a galaxy and gather into a giant snowflake whose arms are written with an editable phrase. Touch releases butterflies and heart sparks; there are two polaroid photo slots, a swipe gallery and a spinning coin. Pink, lilac and mint on a deep blue sky.">
 <style id="css">
 /*FONTS*/
@@ -34,7 +34,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px;pointer-events
 #portada{position:relative;height:100svh;min-height:620px;max-height:1000px}
 #copo{position:absolute;inset:0;width:100%;height:100%}
 #glicinas canvas{position:absolute;top:-6px;transform-origin:50% 0;animation:mece 7s ease-in-out infinite alternate}
-#titulo{position:absolute;left:92px;right:92px;top:84px;margin:0;font-size:clamp(32px,9.5vw,52px);text-shadow:0 2px 14px #0a1034}
+#titulo{position:absolute;left:84px;right:84px;text-wrap:balance;top:84px;margin:0;font-size:clamp(32px,9.5vw,52px);text-shadow:0 2px 14px #0a1034}
 #frase{position:absolute;left:24px;right:24px;bottom:max(26px,4svh);font-size:clamp(34px,10vw,54px);text-shadow:0 2px 14px #0a1034}
 .arete{position:absolute;top:-4px;width:62px;height:192px;transform-origin:50% 0;animation:mece 3.4s ease-in-out infinite alternate}
 .arete svg{display:block;width:100%;height:100%;overflow:visible}
@@ -125,13 +125,14 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px;pointer-events
  </section>
  <canvas id="frente" aria-hidden="true"></canvas>
 </div>
-<script id="datos" type="application/json">{"id":"","textos":{"frase":"la amo mucho"},"fotos":{}}</script>
+<script id="datos" type="application/json">{"id":"","regalo":true,"textos":{"titulo": "Regalitooo para mi preshosha🗣🤍", "frase": "la amo mucho", "ella": "Hana", "yo": "JD", "mensaje": "Miii corazóncitooo, aunq me estaba cayendo del sueñoooo, jamass me olvidare de su regalito🗣🤍\n\nUddd es lo masss bello y bonito que tengo en esta navidad, no puedo pedir mejor regalo quee platicar con mi esposa💚♥️\n\nLaaaa amo muchitoooo, yy mushas graciasss por todito todito lo q ud q hecho por mi, mi amor, uddd es lo mas especial y bonito que tengo enn mi vida\n\nYy jamas piense mi vida, que sera molestia para mi hacerle estos detallitos, darle cositas mi amor bella, darle detallitoosss es una de las cosassss que mas amo💚♥️"},"fotos":{}}</script>
 <script id="js">
 {
 const $=q=>document.querySelector(q), TAU=Math.PI*2, R=Math.random, az=(a,b)=>a+R()*(b-a), W=window;
 const PLANTILLA=$('#app').outerHTML;            // copia limpia, antes de llenar nada
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const base=JSON.parse($('#datos').textContent), LLAVE='copo-textos'+base.id;
+if(location.hash==='#editar')base.regalo=false;   // abre la pagina con #editar para cambiar fotos
 if(base.regalo)document.documentElement.classList.add('regalo');
 
 /* ---------- guardado ---------- */
@@ -393,11 +394,17 @@ function copo(t,dt){
       d2.fillStyle=`rgb(${D[i+6]*255|0} ${D[i+7]*255|0} ${D[i+8]*255|0})`;const p=forma;
       d2.fillRect(X+(Math.cos(a)*D[i+2]*(1-p)+fx*k*p)*r,Y+(Math.sin(a)*D[i+2]*.52*(1-p)+fy*k*p)*r,1.3,1.3)}}
 }
+addEventListener('hashchange',()=>location.reload());
 addEventListener('click',e=>{
   if(e.target.matches('input')||(!e.clientX&&!e.clientY))return; toque(e.clientX,e.clientY);
   const b=lz.getBoundingClientRect(),d=Math.hypot(e.clientX-b.left-geo.cx,e.clientY-b.top-geo.cy);
   if(d<geo.r*1.02&&!e.target.closest('.t,.arete')&&forma>.6)gv+=5.2;
 });
+
+/* titulo: baja de tamano hasta caber en dos renglones, arriba del copo */
+function ajustaTitulo(){const t=$('#titulo');t.style.fontSize='';let f=parseFloat(getComputedStyle(t).fontSize);
+  while(f>22&&t.offsetHeight>Math.min(f*2.6,geo.cy-geo.r-92))t.style.fontSize=--f+'px'}
+document.fonts.load('40px "Great Vibes"').then(ajustaTitulo,ajustaTitulo);addEventListener('resize',ajustaTitulo);$('#titulo').addEventListener('input',ajustaTitulo);
 
 /* ---------- envolver: guarda una copia con todo dentro ---------- */
 const PICA=$('#js').textContent;
